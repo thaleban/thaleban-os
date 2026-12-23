@@ -18,7 +18,7 @@ all: $(KERNEL)
 
 $(KERNEL): $(OBJS) linker.ld
 	$(CC) $(LDFLAGS) -o $@ $(OBJS)
-	grub-file --is-x86-multiboot $@
+	grub-file --is-x86-multiboot2 $@
 
 $(BUILD)/%.c.o: src/%.c Makefile
 	@mkdir -p $(@D)
