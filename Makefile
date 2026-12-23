@@ -1,7 +1,8 @@
-CC      := gcc
+CC      := i686-elf-gcc
 # -mgeneral-regs-only: SSE is not enabled at boot, so the compiler must not emit it.
 CFLAGS  := -m32 -std=gnu11 -ffreestanding -fno-pie -fno-stack-protector \
-           -mgeneral-regs-only -O2 -g -Wall -Wextra -MMD -MP
+           -mgeneral-regs-only -O2 -g -Wall -Wextra -MMD -MP \
+           -Isrc/kernel/include
 LDFLAGS := -m32 -nostdlib -static -no-pie -Wl,--build-id=none -T linker.ld
 
 BUILD  := build
